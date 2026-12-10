@@ -1,58 +1,63 @@
-//Trajan's algorithm
-
-class Solution{
-private:
-    int timer= 1;
+class Tarzan{
+    int n;
+    int timer;
+    vector<vector<int>> adj;
+    vector<int> tin;
+    vector<int> lowest;
 
 public:
-vector<int> tin;
-vector<int> low;
-vector<vector<int>> adj;
-vector<vector<int>> bridges;
-    
-    void dfs(int node, int parent){
-        tin[node]= low[node]= timer;
-        timer++;
-
-        for(auto& ele: adj[node]){
-            if(ele== parent){
-                continue;
-            }
-            else if(tin[ele]== -1){
-                dfs(ele, node);
-                low[node]= min(low[node], low[ele]);
-// check for bridge condition
-                
-                if(low[ele] > tin[node]){
-                    bridges.push_back({node, ele});
-                }
-            }
-            else{  //we know this can't be a bridge for sure since we are visiting it for 2nd time. But we still care about lowest time
-                low[node]= min(low[node], tin[ele]);
-            }
-        }
+    vector<vector<int>> bridges;
+    Tarzan(int n, vector<vector<int>>& adj): n(n), adj(adj){
+        timer= 1;
+        tin.assign(n, -1);
+        lowest.assign(n, -1);
     }
 
-    vector<vector<int>> criticalConnections(int n, vector<vector<int>>& connections){
-        adj.resize(n);
-        tin.resize(n, -1);
-        low.resize(n);
+    bool visited(int i){
+        return tin[i]!= -1;
+    }
 
-        for(auto& ele: connections){
-            adj[ele[0]].push_back(ele[1]);
-            adj[ele[1]].push_back(ele[0]);
+    void dfs(int parent, int u){
+        tin[u]= lowest[u]= timer;
+        timer++;
+
+        for(auto& v: adj[u]){
+            if(v== parent){
+                continue;
+            }
+            else if(tin[v]== -1){  //haven't traversed v yet
+                dfs(u, v);
+                lowest[u]= min(lowest[u], lowest[v]);
+
+                if(lowest[v]> tin[u]){
+                    bridges.push_back({u, v});
+                }
+            }
+            else{
+                lowest[u]= min(lowest[u], lowest[v]);
+            }
         }
-
-        // for(int i= 0; i< n; i++){
-        //     if(!vis[i]){
-
-        //     }
-        // }
-
-// We don't have to run multiple dfs assuming the network is a single component
-        dfs(0, -1);
-        return bridges;       
     }
 };
 
-//We can use tin only instead of tin and visited
+class Solution {
+public:
+    vector<vector<int>> criticalConnections(int n, vector<vector<int>>& connections){
+        vector<vector<int>> adj(n);
+        for(int i= 0; i< connections.size(); i++){
+            int u= connections[i][0];
+            int v= connections[i][1];
+            adj[u].push_back(v);
+            adj[v].push_back(u);
+        }
+
+        Tarzan tz(n, adj);
+        
+        for(int i= 0; i< n; i++){
+            if(!tz.visited(i)){
+                tz.dfs(-1, i);
+            }
+        }
+        return tz.bridges;        
+    }
+};
