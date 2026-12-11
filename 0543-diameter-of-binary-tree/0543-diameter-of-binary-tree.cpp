@@ -11,24 +11,30 @@
  */
 class Solution {
 public:
-    vector<int> helper(TreeNode* root){
+    int helper(TreeNode* root, int &ans){
         if(root== nullptr){
-            return {0,0};
+            return 0;
         }        
-        vector<int> left= helper(root->left);
-        vector<int> right= helper(root->right);
+        int left= helper(root->left, ans);
+        int right= helper(root->right, ans);
 
-        int height= 1+ max(left[0], right[0]);
-        int diam= max(left[0]+ right[0], max(left[1], right[1]));
+        int height= 1+ max(left, right);
+        int diam= left+ right;   // in terms of nodes it would have been left+ right+ 1
+        
+        ans= max(diam, ans);
 
-        return {height, diam};
+        return height;
     }
 
     int diameterOfBinaryTree(TreeNode* root){
+
         if(root== nullptr){
             return 0;
         }
+
+        int ans= 0;
+        helper(root, ans);
         
-        return helper(root)[1];   
+        return ans;   
     }
 };
