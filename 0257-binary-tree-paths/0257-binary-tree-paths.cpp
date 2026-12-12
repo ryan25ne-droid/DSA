@@ -12,19 +12,16 @@
 class Solution {
 public:
     void helper(vector<string>& ans, string& curr, TreeNode* root){
+        int x= root->val;
+        string node= to_string(x);
+        curr+= node;
+
         if(!root->left && !root->right){
-            int x= root->val;
-            string node= to_string(x);
-            curr+= node;
             ans.push_back(curr);
             curr.resize(curr.size()- node.size());
             return;
         }
 
-        int x= root->val;
-        string node= to_string(x);
-
-        curr+= node;
         curr+= "->";
         if(root->left){
             helper(ans, curr, root->left);
