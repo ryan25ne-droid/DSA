@@ -11,45 +11,28 @@
  */
 class Solution {
 public:
-    void helper(vector<vector<int>> &ans, vector<int>& path, TreeNode* root){
+    void helper(TreeNode* root, int& ans, int& path){  // pass by value
         if(!root){
             return;
         }
-        if(!root-> left && !root->right){
-            path.push_back(root->val);
-            ans.push_back(path);
-            path.pop_back();
+        if(!root-> left && !root-> right){
+            path= path* 10+ root->val;
+            ans+= path;
+            path= (path- root->val)/10;
             return;
         }
 
-        path.push_back(root->val);
-        helper(ans, path, root->left);
-        helper(ans, path, root->right);
-
-        path.pop_back();
+        path= path* 10+ root->val;
+        helper(root->left, ans, path);
+        helper(root->right, ans, path);
+        path= (path- root->val)/10;
         return;
     }
 
     int sumNumbers(TreeNode* root){
-        // basically traverse all the paths, store them in a vector and then add them
-
-        vector<vector<int>> ans;
-        vector<int> path;
-        helper(ans, path, root);
-
-        int sum= 0;
-
-        for(int i= 0; i< ans.size(); i++){
-            int no= 0;
-            int digit= 0;
-            for(int j= ans[i].size()- 1; j>= 0; j--){
-                no+= ans[i][j]* pow(10, digit);
-                digit++;
-            }
-            sum+= no;
-        }  
-
-        return sum;      
+        int ans= 0;
+        int path= 0;
+        helper(root, ans, path); 
+        return ans;       
     }
-
 };
