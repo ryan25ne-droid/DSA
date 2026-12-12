@@ -12,6 +12,10 @@
 class Solution {
 public:
     void helper(vector<string>& ans, string& curr, TreeNode* root){
+        if(!root){
+            return;
+        }
+
         int x= root->val;
         string node= to_string(x);
         curr+= node;
@@ -23,12 +27,8 @@ public:
         }
 
         curr+= "->";
-        if(root->left){
-            helper(ans, curr, root->left);
-        }
-        if(root->right){
-            helper(ans, curr, root->right);
-        }
+        helper(ans, curr, root->left);
+        helper(ans, curr, root->right);
 
         curr.resize(curr.size()- node.size()- 2);   //backtracking
         return;
@@ -36,9 +36,6 @@ public:
 
     vector<string> binaryTreePaths(TreeNode* root){
         vector<string> ans;
-        if(!root){
-            return ans;
-        }
         string curr= "";
         helper(ans, curr, root);
 
