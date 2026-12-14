@@ -2,20 +2,20 @@ class Solution {
 public:
     vector<vector<int>> paths;
     void dfs(vector<vector<int>>& graph, vector<int> &curr, int u, int dest){
+        curr.push_back(u);
+
         if(u== dest){
-            curr.push_back(u);
             paths.push_back(curr);
-            curr.pop_back();
-            return;
         }
 
-        curr.push_back(u);
-        for(auto& v: graph[u]){
-            dfs(graph, curr, v, dest);
+        else{
+            for(int v: graph[u]){
+                dfs(graph, curr, v, dest);
+            }
         }
+        
         curr.pop_back();
-        return;
-                
+        return;       
     }
 
     vector<vector<int>> allPathsSourceTarget(vector<vector<int>>& graph){
