@@ -4,31 +4,35 @@ public:
         int n= s.size();
         if(n<= k){
             return 0;
-        }        
-        unordered_map<char, int> mpp;   // maps freq of every char
-        for(int i= 0; i< n; i++){
-            mpp[s[i]]++;
+        }    
+
+        vector<int> freq(26, 0);   // maps freq of every char with char (0-> a, 1-. b)
+
+        for(char c: s){
+            freq[c- 'a']++;
         }
-        if(mpp.size()<= k){
+
+        sort(freq.begin(), freq.end());
+        int distinct= 0;
+
+        for(int i= 0; i< 26; i++){
+            if(freq[i]!= 0){
+                distinct++;
+            }
+        }
+
+        if(distinct<= k){
             return 0;
         }
 
+        int ptr= 26- distinct;
         int ans= 0;
-        vector<pair<char, int>> vec;
-        for(auto& p: mpp){
-            vec.push_back(p);
-        }
 
-        sort(vec.begin(), vec.end(), [](const pair<int, int>& a, const pair<int, int>& b){
-            return a.second> b.second;
-        });
-// sorted vec in descending order
-
-        while(vec.size()> k){
-            auto [ch, freq]= vec.back();
-            vec.pop_back();
-            ans+= freq;
-        }
+        while(distinct> k){
+            ans+= freq[ptr];
+            distinct--; 
+            ptr++;
+        }        
 
         return ans;
     }
