@@ -1,7 +1,7 @@
 class Solution {
 public:
     const int INF= INT_MAX/2;
-    int helper(int i, int k, int n, string &s, vector<vector<int>> &pal, vector<vector<int>> &dp){
+    int helper(int i, int k, int n, string &s, vector<vector<int>> &pal, int (&dp)[101][101]){
         if(i== n){
             if(k== 0){
                 return 0;
@@ -49,8 +49,10 @@ public:
             }
         }
 
-        vector<vector<int>> dp(n, vector<int>(k+ 1, -1));
-// expand around the centre
+        // int dp[101][101]= {-1};
+// above code does dp[0][0]= -1 and allows other elements to be 0. do this
+        int dp[101][101];
+        memset(dp, -1, sizeof(dp));
         
         return helper(0, k, n, s, pal, dp);                
     }
