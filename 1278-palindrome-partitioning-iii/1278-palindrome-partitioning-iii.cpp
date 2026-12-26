@@ -1,7 +1,7 @@
 class Solution {
 public:
     const int INF= INT_MAX/2;
-    int helper(int i, int j, int k, int n, string &s, vector<vector<bool>> &pal, vector<vector<vector<int>>> &dp){
+    int helper(int i, int j, int k, int n, string &s, vector<vector<bool>> &pal, vector<vector<int>> &dp){
         if(i== n){
             if(k== 0){
                 return 0;
@@ -15,8 +15,8 @@ public:
             return INF;
         }
 
-        if(dp[i][j][k]!= -1){
-            return dp[i][j][k];
+        if(dp[i][k]!= -1){
+            return dp[i][k];
         }
 
 // at every idx we continue. either the substr is a palindrone or not
@@ -37,7 +37,7 @@ public:
 
         int ans2= helper(i, j+ 1, k, n, s, pal, dp);
 
-        return dp[i][j][k]= min(ans1, ans2);        
+        return dp[i][k]= min(ans1, ans2);        
     }
 
     int palindromePartition(string s, int k){
@@ -71,7 +71,7 @@ public:
             }
         }
 
-        vector<vector<vector<int>>> dp(n, vector<vector<int>>(n, vector<int>(k+ 1, -1)));
+        vector<vector<int>> dp(n, vector<int>(k+ 1, -1));
 // expand around the centre
         
         return helper(0, 0, k, n, s, pal, dp);                
