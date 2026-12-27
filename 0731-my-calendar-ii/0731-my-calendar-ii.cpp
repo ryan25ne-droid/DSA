@@ -1,3 +1,5 @@
+// Line Sweep
+
 class MyCalendarTwo {
 public:
     map<int, int> mpp;
@@ -5,10 +7,7 @@ public:
         
     }
     
-    bool book(int startTime, int endTime){
-        int s= startTime;
-        int e= endTime;
-
+    bool book(int s, int e){
         mpp[s]++;
         mpp[e]--;
         int count= 0;
