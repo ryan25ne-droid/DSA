@@ -15,6 +15,12 @@ public:
             if(count> 1){
                 mpp[s]--;
                 mpp[e]++;
+                if (mpp[s] == 0){
+                    mpp.erase(s);
+                }
+                if(mpp[e] == 0){
+                    mpp.erase(e);
+                }
                 return false;
             }
         }      
